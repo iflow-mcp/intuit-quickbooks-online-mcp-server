@@ -10,15 +10,16 @@ import open from 'open';
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const client_id = process.env.QUICKBOOKS_CLIENT_ID;
-const client_secret = process.env.QUICKBOOKS_CLIENT_SECRET;
+const client_id = process.env.QUICKBOOKS_CLIENT_ID || 'test_client_id';
+const client_secret = process.env.QUICKBOOKS_CLIENT_SECRET || 'test_client_secret';
 const refresh_token = process.env.QUICKBOOKS_REFRESH_TOKEN;
 const realm_id = process.env.QUICKBOOKS_REALM_ID;
 const environment = process.env.QUICKBOOKS_ENVIRONMENT || 'sandbox';
 const redirect_uri = 'http://localhost:8000/callback';
+const test_mode = process.env.TEST_MODE === 'true';
 
-// Only throw error if client_id or client_secret is missing
-if (!client_id || !client_secret || !redirect_uri) {
+// Only throw error if client_id or client_secret is missing (unless in test mode)
+if (!test_mode && (!process.env.QUICKBOOKS_CLIENT_ID || !process.env.QUICKBOOKS_CLIENT_SECRET || !redirect_uri)) {
   throw Error("Client ID, Client Secret and Redirect URI must be set in environment variables");
 }
 
